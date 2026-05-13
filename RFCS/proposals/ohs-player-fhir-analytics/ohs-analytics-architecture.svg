@@ -1,0 +1,76 @@
+<svg width="680" height="610" viewBox="0 0 680 610" xmlns="http://www.w3.org/2000/svg" font-family="Arial, sans-serif">
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#555" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="arrow-primary" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#1F5C99" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+
+  <!-- Background -->
+  <rect width="680" height="610" fill="#FAFAFA" rx="12"/>
+
+  <!-- Title -->
+  <text x="340" y="28" text-anchor="middle" font-size="14" font-weight="bold" fill="#1F5C99">OHS FHIR Analytics — Architecture Overview</text>
+
+  <!-- Row 1: OHS Player App -->
+  <rect x="60" y="50" width="200" height="58" rx="8" fill="#E8F5F0" stroke="#2E9E72" stroke-width="1.5"/>
+  <text x="160" y="73" text-anchor="middle" font-size="12" font-weight="bold" fill="#1A6647">OHS Player app</text>
+  <text x="160" y="91" text-anchor="middle" font-size="10" fill="#2E9E72">Reference mobile app</text>
+
+  <!-- Row 1: Web Admin -->
+  <rect x="420" y="50" width="200" height="58" rx="8" fill="#E8F5F0" stroke="#2E9E72" stroke-width="1.5"/>
+  <text x="520" y="73" text-anchor="middle" font-size="12" font-weight="bold" fill="#1A6647">Web Admin</text>
+  <text x="520" y="91" text-anchor="middle" font-size="10" fill="#2E9E72">FHIR Web Admin Portal</text>
+
+  <!-- Arrow: App -> HAPI FHIR -->
+  <path d="M 160 108 L 160 138 L 290 138 L 290 162" fill="none" stroke="#1F5C99" stroke-width="1.5" marker-end="url(#arrow-primary)"/>
+
+  <!-- Arrow: Web Admin -> HAPI FHIR -->
+  <path d="M 520 108 L 520 138 L 390 138 L 390 162" fill="none" stroke="#1F5C99" stroke-width="1.5" marker-end="url(#arrow-primary)"/>
+
+  <!-- Row 2: HAPI FHIR -->
+  <rect x="230" y="162" width="220" height="58" rx="8" fill="#DDEAF7" stroke="#1F5C99" stroke-width="1.5"/>
+  <text x="340" y="185" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F5C99">HAPI FHIR server</text>
+  <text x="340" y="203" text-anchor="middle" font-size="10" fill="#3A70A8">Source of truth / FHIR API</text>
+
+  <!-- Arrow: HAPI -> Data Pipes -->
+  <line x1="340" y1="220" x2="340" y2="268" stroke="#1F5C99" stroke-width="1.5" marker-end="url(#arrow-primary)"/>
+  <text x="356" y="248" font-size="9" fill="#888">Bulk Export / API</text>
+
+  <!-- Row 3: FHIR Data Pipes -->
+  <rect x="175" y="270" width="330" height="58" rx="8" fill="#EDE8F7" stroke="#6B48B5" stroke-width="1.5"/>
+  <text x="340" y="293" text-anchor="middle" font-size="12" font-weight="bold" fill="#4A2E9E">FHIR Data Pipes</text>
+  <text x="340" y="311" text-anchor="middle" font-size="10" fill="#6B48B5">ViewDefinitions (SQL-on-FHIR v2)  ·  Controller</text>
+
+  <!-- Arrow: Data Pipes -> Parquet (dashed, archival) -->
+  <path d="M 263 328 L 263 364 L 178 364 L 178 388" fill="none" stroke="#AAA" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+
+  <!-- Arrow: Data Pipes -> PostgreSQL (solid, primary) -->
+  <path d="M 417 328 L 417 364 L 502 364 L 502 388" fill="none" stroke="#1F5C99" stroke-width="1.5" marker-end="url(#arrow-primary)"/>
+
+  <!-- Row 4a: Parquet -->
+  <rect x="98" y="388" width="160" height="58" rx="8" fill="#F2F2F2" stroke="#999" stroke-width="1.2"/>
+  <text x="178" y="411" text-anchor="middle" font-size="12" font-weight="bold" fill="#555">Parquet files</text>
+  <text x="178" y="429" text-anchor="middle" font-size="10" fill="#888">Canonical / archival store</text>
+
+  <!-- Row 4b: PostgreSQL -->
+  <rect x="422" y="388" width="160" height="58" rx="8" fill="#DDEAF7" stroke="#1F5C99" stroke-width="1.5"/>
+  <text x="502" y="411" text-anchor="middle" font-size="12" font-weight="bold" fill="#1F5C99">PostgreSQL</text>
+  <text x="502" y="429" text-anchor="middle" font-size="10" fill="#3A70A8">Analytics serving layer</text>
+
+  <!-- Arrow: PostgreSQL -> Superset -->
+  <path d="M 502 446 L 502 480 L 340 480 L 340 500" fill="none" stroke="#1F5C99" stroke-width="1.5" marker-end="url(#arrow-primary)"/>
+
+  <!-- Row 5: Superset -->
+  <rect x="230" y="500" width="220" height="58" rx="8" fill="#FDE8E0" stroke="#D95F2B" stroke-width="1.5"/>
+  <text x="340" y="523" text-anchor="middle" font-size="12" font-weight="bold" fill="#B04010">Apache Superset</text>
+  <text x="340" y="541" text-anchor="middle" font-size="10" fill="#D95F2B">Dashboards  ·  SQL Lab</text>
+
+  <!-- Legend -->
+  <line x1="44" y1="585" x2="66" y2="585" stroke="#AAA" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#arrow)"/>
+  <text x="73" y="589" font-size="9" fill="#888">Archival path</text>
+  <line x1="155" y1="585" x2="177" y2="585" stroke="#1F5C99" stroke-width="1.5" marker-end="url(#arrow-primary)"/>
+  <text x="184" y="589" font-size="9" fill="#888">Primary path</text>
+</svg>
